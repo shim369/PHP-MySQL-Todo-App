@@ -5,11 +5,21 @@
 フレームワークを使わずに素の PHP と MySQL で作った、ユーザー登録とポモドーロタイマーつきの Todo アプリです。
 ログインすると、1つの画面でタスクを管理しながら、25分の作業タイマーを動かし、ランダムな YouTube 動画を BGM として流せます。
 
+![SYNTHESIS Todo アプリの画面](screenshots/synthesis-todo-app.png)
+
 | | 技術 |
 |---|---|
 | サーバー | PHP(フレームワークなし)/ PDO のプリペアドステートメント |
 | データベース | MySQL |
 | フロントエンド | JavaScript(fetch による Ajax)/ SCSS / Material Icons |
+
+## CSSの生成
+
+`scss/style.scss` からソースマップを出力せずにCSSを生成します。
+
+```sh
+npx sass --no-source-map scss/style.scss css/style.css
+```
 
 ## 機能
 
@@ -40,7 +50,7 @@ CREATE TABLE users (
 );
 ```
 
-接続情報は環境変数(`DB_DSN`・`DB_USER`・`DB_PASS`)から読みます。
-省略すると `mysql:host=localhost;dbname=todo;charset=utf8mb4`・`root`・空のパスワードになります。
+`.env.example` を `.env` にコピーし、ローカルDBの接続情報を設定してください。`.env` はGit管理対象外です。認証情報をコミットしたり共有したりしないでください。サーバー環境変数が設定されている場合は `.env` より優先されます。
+初期値は `mysql:host=localhost;dbname=todo;charset=utf8mb4`・`root`・空のパスワードです。
 
 XAMPP や MAMP の `htdocs/todo/` に置き(リンクは `/todo/` のパスを前提にしています)、`http://localhost/todo/` を開きます。

@@ -5,11 +5,21 @@
 A Todo app written in plain PHP (no framework) with MySQL, user accounts and a Pomodoro timer.
 After logging in you can manage tasks on one page, run a 25-minute work timer, and play a random YouTube video as background music.
 
+![SYNTHESIS Todo app](screenshots/synthesis-todo-app.png)
+
 | | Stack |
 |---|---|
 | Server | PHP (no framework) / PDO with prepared statements |
 | Database | MySQL |
 | Frontend | JavaScript (fetch for Ajax actions) / SCSS / Material Icons |
+
+## Styles
+
+The stylesheet is generated from `scss/style.scss` without a source map:
+
+```sh
+npx sass --no-source-map scss/style.scss css/style.css
+```
 
 ## Features
 
@@ -40,7 +50,7 @@ CREATE TABLE users (
 );
 ```
 
-The connection settings are read from environment variables (`DB_DSN`, `DB_USER`, `DB_PASS`).
-They default to `mysql:host=localhost;dbname=todo;charset=utf8mb4`, `root` and an empty password.
+Copy `.env.example` to `.env` and set your local database credentials. `.env` is ignored by Git and must not contain credentials that are committed or shared. Values supplied by the server environment take precedence over `.env`.
+The defaults are `mysql:host=localhost;dbname=todo;charset=utf8mb4`, `root` and an empty password.
 
 Place the project at `htdocs/todo/` in XAMPP or MAMP (the links assume the `/todo/` path) and open `http://localhost/todo/`.
