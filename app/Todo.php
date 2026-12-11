@@ -6,9 +6,9 @@ namespace MyApp;
 class todo
 {
   // コンストトラクタに渡す$pdoはプロパティとして保持して他のメソッドで使うためにここで宣言しておく
-  private $pdo;
+  private \PDO $pdo;
   //引数に$pdoを渡したコンストラクタを定義
-  public function __construct($pdo)
+  public function __construct(\PDO $pdo)
   {
     // 引数をプロパティに代入する
     $this->pdo = $pdo;
@@ -128,7 +128,7 @@ class todo
     }
   }
 
-  private function isSafeTaskUrl($url)
+  private function isSafeTaskUrl(string $url): bool
   {
     if ($url === '') {
       return true;
@@ -170,11 +170,11 @@ class todo
     return $todos;
   }
 
-  private function addYoutube()
+  private function addYoutube(): ?string
   {
     $youtubeId = trim(filter_input(INPUT_POST, 'youtubeId') ?? '');
     if($youtubeId === '') {
-      return;
+      return null;
     }
     if (!preg_match('/\A[A-Za-z0-9_-]{11}\z/', $youtubeId)) {
       http_response_code(400);
@@ -183,6 +183,7 @@ class todo
     $stmt = $this->pdo->prepare("INSERT INTO videos (youtubeId) VALUES (:youtubeId)");
     $stmt->bindValue('youtubeId', $youtubeId, \PDO::PARAM_STR);
     $stmt->execute();
+    return $youtubeId;
   }
 
   public function getVideoAll()

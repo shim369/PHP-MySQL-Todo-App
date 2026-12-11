@@ -29,7 +29,7 @@ $videoList = json_decode($videos, true) ?: [];
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
-  <title><?php echo $title; ?></title>
+  <title><?php echo \TODO_APP_TITLE; ?></title>
   <?php include('head.php') ?>
   <script>
     function selectYoutube() {

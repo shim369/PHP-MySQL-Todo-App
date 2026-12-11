@@ -24,7 +24,7 @@ UserLogic::logout();
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>ログアウト | <?php echo $title; ?></title>
+  <title>ログアウト | <?php echo \TODO_APP_TITLE; ?></title>
 	<?php include('../head.php') ?>
 </head>
 <body>

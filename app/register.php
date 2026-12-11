@@ -51,7 +51,7 @@ $result = UserLogic::checkLogin();
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>ユーザー登録完了画面 | <?php echo $title; ?></title>
+  <title>ユーザー登録完了画面 | <?php echo \TODO_APP_TITLE; ?></title>
 	<?php include('../head.php') ?>
 </head>
 <body>

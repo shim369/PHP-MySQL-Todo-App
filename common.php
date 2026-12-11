@@ -1,7 +1,3 @@
 <?php
 
-global $title;
-
-$title = "PHP Todo App";
-
-?>
+const TODO_APP_TITLE = 'PHP Todo App';
