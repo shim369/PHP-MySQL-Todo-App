@@ -6,6 +6,7 @@
 ログインすると、1つの画面でタスクを管理しながら、25分の作業タイマーを動かし、ランダムな YouTube 動画を BGM として流せます。
 
 ![SYNTHESIS Todo アプリの画面](screenshots/synthesis-todo-app.png)
+![SYNTHESIS サインアップ画面](screenshots/synthesis-signup.png)
 
 | | 技術 |
 |---|---|
@@ -18,10 +19,10 @@
 `scss/style.scss` からソースマップを出力せずにCSSを生成します。
 
 ```sh
-npx sass --no-source-map scss/style.scss css/style.css
+npx sass --no-source-map scss/style.scss public/css/style.css
 ```
 
-エントリーポイントから、デザイントークン・リセット・共通UIとログイン画面・ナビゲーション・タスク・パネル・連携機能・レスポンシブ規則のSassモジュールを読み込みます。
+エントリーポイントから、デザイントークン・リセット・認証画面の共通スタイルとサインアップ専用スタイル・ナビゲーション・タスク・パネル・連携機能・レスポンシブ規則のSassモジュールを読み込みます。
 
 ## 機能
 
@@ -59,4 +60,17 @@ CREATE TABLE users (
 `.env.example` を `.env` にコピーし、ローカルDBの接続情報を設定してください。`.env` はGit管理対象外です。認証情報をコミットしたり共有したりしないでください。サーバー環境変数が設定されている場合は `.env` より優先されます。
 初期値は `mysql:host=localhost;dbname=todo;charset=utf8mb4`・`root`・空のパスワードです。
 
-XAMPP や MAMP の `htdocs/todo/` に置き(リンクは `/todo/` のパスを前提にしています)、`http://localhost/todo/` を開きます。
+プロジェクトルートには非公開のPHPコードや設定が含まれます。Webからアクセスできるのは `public/` だけにしてください。プロジェクトルートでPHPのローカルサーバーを起動します。
+
+```sh
+php -S 127.0.0.1:8080 -t public
+```
+
+`http://127.0.0.1:8080/` を開きます。XAMPP や MAMP を使う場合は、仮想ホストのドキュメントルートをこのプロジェクトの `public/` に設定し、プロジェクトルートは一般公開用のWebルートの外に置いてください。
+
+| ディレクトリ | 用途 |
+|---|---|
+| `app/` | PHPクラス・設定・共通ビュー(非公開) |
+| `public/` | Webドキュメントルート、画面、CSS、JavaScript |
+| `mysql/` | データベーススキーマ |
+| `scss/` | Sassソースモジュール |
