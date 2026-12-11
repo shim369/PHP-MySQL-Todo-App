@@ -1,0 +1,420 @@
+/* ================= CENTER STAGE (Swiss Typography + Bauhaus Cards) ================= */
+.main-stage {
+  padding: 40px 56px;
+  max-width: 920px;
+  width: 100%;
+}
+
+.stage-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stage-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.stage-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Add Task Form (Neo-Brutalist + Mid-Century) */
+.composer {
+  background-color: #FFFFFF;
+  border: 2px solid var(--border-bold);
+  box-shadow: 4px 4px 0px var(--border-bold);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.composer-input {
+  flex: 1 1 240px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+  background: transparent;
+  padding: 4px 6px;
+}
+
+.composer-input:focus {
+  outline: none;
+}
+
+.composer-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shape-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-canvas);
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-hairline);
+}
+
+.shape-opt {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.shape-opt.selected {
+  border-color: var(--border-bold);
+  background: #FFFFFF;
+}
+
+.mini-circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bauhaus-red);
+}
+
+.mini-square {
+  width: 12px;
+  height: 12px;
+  background: var(--bauhaus-blue);
+}
+
+.mini-line {
+  width: 14px;
+  height: 3px;
+  background: var(--bauhaus-yellow);
+  transform: rotate(-35deg);
+}
+
+.date-picker {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.btn-add {
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  border: 1.5px solid var(--border-bold);
+  border-radius: 5px;
+  padding: 7px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-add:hover {
+  background-color: var(--bauhaus-blue);
+}
+
+.btn-add:active {
+  transform: translate(2px, 2px);
+}
+
+/* Filter Pills */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  border: 1.5px solid var(--border-hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--border-bold);
+  color: var(--ink-primary);
+}
+
+.pill.active {
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  border-color: var(--border-bold);
+}
+
+.task-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Task Card List (Mid-Century Paper Texture + Bauhaus Shapes) */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.task-card {
+  background-color: var(--bg-surface);
+  /* Subtle Mid-Century paper grain texture via CSS radial pattern */
+  background-image: radial-gradient(rgba(20, 20, 19, 0.035) 1px, transparent 0);
+  background-size: 14px 14px;
+  border: 1.5px solid #DED8CA;
+  border-radius: 6px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 3px 10px rgba(20, 20, 19, 0.05);
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.task-card[hidden] {
+  display: none;
+}
+
+.task-card:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-bold);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px var(--border-bold);
+}
+
+.task-card.completed {
+  opacity: 0.62;
+  background-color: #F6F4EE;
+}
+
+.task-card.completed .task-title {
+  text-decoration: line-through;
+  color: var(--ink-secondary);
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Bauhaus Geometric Markers */
+.bauhaus-marker {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.shape-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--bauhaus-red);
+}
+
+.shape-square {
+  width: 26px;
+  height: 26px;
+  background-color: var(--bauhaus-blue);
+}
+
+.shape-line {
+  width: 30px;
+  height: 4px;
+  background-color: var(--bauhaus-yellow);
+  transform: rotate(-42deg);
+  border-radius: 1px;
+}
+
+.task-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.task-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.yellow-accent-bar {
+  width: 44px;
+  height: 4px;
+  background-color: var(--bauhaus-yellow);
+  border-radius: 1px;
+}
+
+.task-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+.task-date-badge {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.icon-action {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.15s ease;
+}
+
+.task-card:hover .icon-action,
+.icon-action:focus-visible {
+  opacity: 1;
+}
+
+.icon-action:hover {
+  border-color: var(--border-bold);
+  color: var(--ink-primary);
+  background: #FFFFFF;
+}
+
+.icon-action.delete:hover {
+  color: var(--bauhaus-red);
+  border-color: var(--bauhaus-red);
+}
+
+/* Neo-Brutalist Square Checkbox */
+.checkbox-box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border-bold);
+  border-radius: 3px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.checkbox-box:hover {
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0px var(--border-bold);
+}
+
+.checkbox-box.checked {
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+}
+
+.checkbox-box svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+/* Inline Edit Input */
+.inline-edit-input {
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-bold);
+  border-radius: 4px;
+  padding: 4px 8px;
+  width: 100%;
+}
+
+.empty-state {
+  border: 1.5px dashed var(--ink-muted);
+  border-radius: 6px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+}

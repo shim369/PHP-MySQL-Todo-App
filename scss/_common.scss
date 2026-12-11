@@ -1,143 +1,208 @@
-@charset "utf-8";
-@import "_vars.scss";
-* {
-  margin: 0;
-  padding: 0;
-}
-.none {
- display: none;
-}
+@use "mixin" as mixins;
 
-.block {
- display: block;
-}
-
-.clearfix{
-  &:after{
-    content: "";
-    clear: both;
-    display: block;
-  }
-}
-
-.bold {
-  font-weight: bold;
+.t-m20 {
+  margin-top: 20px;
 }
 
 .tcenter {
   text-align: center;
 }
- 
-.tright {
-  text-align: right;
-}
- 
-.tleft {
-  text-align: left;
-}
- 
-.tindent {
-  padding-left: 1em;
-  text-indent: -1em;
+
+.header {
+  min-height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  border-bottom: 1.5px solid var(--border-hairline);
+  background: var(--bg-canvas);
+
+  h1 {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+
+    a {
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+  }
+
+  .pc-menu {
+    margin-left: auto;
+
+    > ul {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    a,
+    span {
+      color: var(--ink-secondary);
+      font-size: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  }
+
+  .menu-single {
+    position: relative;
+
+    .menu-second-level {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 20;
+      min-width: 180px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+    }
+
+    &:hover .menu-second-level {
+      display: block;
+    }
+  }
+
+  .sp-menu {
+    display: none;
+    margin-left: auto;
+
+    #open-menu.hide {
+      display: none;
+    }
+  }
 }
 
-$w: 100;
-@while $w <= 100 {
-  .w#{$w} {width: #{$w}px;}
-  $w: $w + 100;
+.overlay {
+  display: none;
 }
 
-$m: 10;
-@while $m <= 100 {
-  .m#{$m} {margin: #{$m}px;}
-  $m: $m + 10;
+.container {
+  width: min(96%, 960px);
+  margin: 32px auto;
 }
 
-$tm: 10;
-@while $tm <= 100 {
-  .t-m#{$tm} {margin: #{$tm}px;}
-  $tm: $tm + 10;
+.main {
+  width: 100%;
 }
 
-$bm: 10;
-@while $bm <= 100 {
-  .b-m#{$bm} {margin-bottom: #{$bm}px;}
-  $bm: $bm + 10;
+.common-box {
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--border-bold);
 }
 
-$lm: 10;
-@while $lm <= 100 {
-  .l-m#{$lm} {margin-left: #{$lm}px;}
-  $lm: $lm + 10;
+.ttl-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  h2 {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 1.05rem;
+  }
 }
 
-$rm: 10;
-@while $rm <= 100 {
-  .r-m#{$rm} {margin-right: #{$rm}px;}
-  $rm: $rm + 10;
+.add-list form {
+  label {
+    display: block;
+    margin: 12px 0 6px;
+    color: var(--ink-secondary);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--ink-primary);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: 4px;
+    font: inherit;
+  }
 }
 
-$hm: 10;
-@while $hm <= 100 {
-  .h-m#{$hm} {margin-top: #{$hm}px;margin-bottom: #{$hm}px;}
-  $hm: $hm + 10;
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--bauhaus-red);
+  border-radius: 4px;
+  color: #FFFFFF;
+  background: var(--bauhaus-red);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-$wm: 10;
-@while $wm <= 100 {
-  .w-m#{$wm} {margin-left: #{$wm}px;margin-right: #{$wm}px;}
-  $wm: $wm + 10;
+.btn:hover {
+  color: var(--bauhaus-red);
+  background: #FFFFFF;
 }
 
-$p: 10;
-@while $p <= 100 {
-  .p#{$p} {padding: #{$p}px;}
-  $p: $p + 10;
+.red {
+  border-color: var(--bauhaus-red);
+  color: #FFFFFF;
+  background: var(--bauhaus-red);
 }
 
-$tp: 10;
-@while $tp <= 100 {
-  .t-p#{$tp} {padding-top: #{$tp}px;}
-  $tp: $tp + 10;
+.red:hover {
+  color: var(--bauhaus-red);
+  background: #FFFFFF;
 }
 
-$bp: 10;
-@while $bp <= 100 {
-  .b-p#{$bp} {padding-bottom: #{$bp}px;}
-  $bp: $bp + 10;
+.logout,
+.login {
+  font: inherit;
 }
 
-$lp: 10;
-@while $lp <= 100 {
-  .l-p#{$lp} {padding-left: #{$lp}px;}
-  $lp: $lp + 10;
-}
+@include mixins.below("mobile") {
+  .header {
+    padding: 0 16px;
 
-$rp: 10;
-@while $rp <= 100 {
-  .r-p#{$rp} {padding-right: #{$rp}px;}
-  $rp: $rp + 10;
-}
+    .pc-menu {
+      display: none;
+    }
 
-$hp: 10;
-@while $hp <= 100 {
-  .h-p#{$hp} {padding-top: #{$rp}px;padding-bottom: #{$rp}px;}
-  $hp: $hp + 10;
-}
+    .sp-menu {
+      display: block;
+    }
+  }
 
-$wp: 10;
-@while $wp <= 100 {
-  .w-p#{$wp} {padding-left: #{$wp}px;padding-right: #{$wp}px;}
-  $wp: $wp + 10;
-}
+  .overlay.show-menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    padding: 64px 24px;
+    background: var(--bg-canvas);
 
+    #close-menu {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      cursor: pointer;
+    }
 
-@for $i from 8 through 15 {
-  .f-s#{$i} {font-size: #{$i}px;}
-}
+    ul {
+      display: grid;
+      gap: 24px;
+      justify-items: center;
+      list-style: none;
+    }
 
-$i: 16;
-@while $i <= 30 {
-  .f-s#{$i} {font-size: #{$i}px;}
-  $i: $i + 1;
+    a,
+    span,
+    input {
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+  }
 }

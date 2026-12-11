@@ -1,27 +1,30 @@
-@charset "utf-8";
+$palette: (
+  "bg-canvas": #FBFBF9,
+  "bg-surface": #F3EFE6,
+  "bg-surface-hover": #ECE6D8,
+  "ink-primary": #141413,
+  "ink-secondary": #5C5B57,
+  "ink-muted": #8E8C84,
+  "border-hairline": #E2DFD7,
+  "border-bold": #141413,
+  "bauhaus-red": #D64531,
+  "bauhaus-blue": #2F5D9F,
+  "bauhaus-yellow": #DFB23C,
+  "mcm-ochre": #C9A23F
+);
 
+$layout: (
+  "topbar-height": 68px,
+  "sidebar-width": 72px,
+  "rightpanel-width": 360px
+);
 
+:root {
+  @each $name, $value in $palette {
+    --#{$name}: #{$value};
+  }
 
-//サイトのベースサイズ
-$base_width: 1024px;
-$sub_width: 876px;
-
-
-// font
-$base_font: "YakuHanJP",Lato,"Noto Sans JP","游ゴシック Medium","游ゴシック体","Yu Gothic Medium",YuGothic,"ヒラギノ角ゴ ProN","Hiragino Kaku Gothic ProN","メイリオ",Meiryo,"ＭＳ Ｐゴシック","MS PGothic",sans-serif;
-$serif_font: "YakuHanJP",游明朝,"Yu Mincho",YuMincho,"Hiragino Mincho ProN",HGS明朝E,メイリオ,Meiryo,serif;
-$sub_font: "YakuHanJP","Roboto",sans-serif;
-
-/*サイトのメインカラー*/
-$base_color: #082032;
-$sub_color1: #2C394B;
-$sub_color2: #334756;
-$txt_color: #2C394B;
-$txt_color2: #fff;
-$color-red: #FF4C29;
-$color-white:#fff;
-$color-brown:#69514c;
-$color_gray: #e5e6ec;
-$color_gray2: #bbb;
-$color_gray3: #4f5966;
-$sub_gray: #f9f9f8;
+  @each $name, $value in $layout {
+    --#{$name}: #{$value};
+  }
+}

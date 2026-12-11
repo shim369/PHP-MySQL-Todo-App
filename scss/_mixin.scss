@@ -1,18 +1,17 @@
-@charset "UTF-8";
+@use "sass:map";
 
+$breakpoints: (
+  "tablet": 1120px,
+  "mobile": 768px,
+  "compact": 360px
+);
 
-@mixin for-size($size) {
-  @if $size == desktop { 
-   @media all and  (max-width: 1414px) { @content; }
+@mixin below($breakpoint) {
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error "Unknown breakpoint `#{$breakpoint}`.";
   }
-  @else if $size == tablet { 
-   @media all and  (max-width: 769px) { @content; }
-  } 
-  @else if $size == phone-only {
-   @media all and  (max-width: 639px) { @content; }
-  } 
-  @else if $size == phone-s {
-   @media all and  (max-width: 375px) { @content; }
+
+  @media (max-width: map.get($breakpoints, $breakpoint)) {
+    @content;
   }
- 
- }
+}

@@ -1,0 +1,24 @@
+/* PHP app integrations */
+.user-label { font-size: 0.78rem; color: var(--ink-secondary); font-weight: 600; }
+.user-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+.session-actions { display: flex; align-items: center; gap: 12px; }
+.session-actions a, .session-actions input { color: var(--ink-secondary); font: inherit; font-size: 0.78rem; text-decoration: none; background: transparent; border: 0; cursor: pointer; }
+.session-actions a:hover, .session-actions input:hover { color: var(--ink-primary); }
+.tools-panel { border-top: 1.5px solid var(--border-hairline); padding-top: 22px; margin-top: 24px; }
+.tools-panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 12px; }
+#timer { font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; font-weight: 700; letter-spacing: 0.04em; margin: 8px 0 12px; }
+.timer-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.timer-controls button, .videoForm button { border: 1px solid var(--border-bold); background: transparent; padding: 6px 10px; border-radius: 4px; cursor: pointer; font: inherit; font-size: 0.75rem; }
+.timer-controls button:hover, .videoForm button:hover { background: var(--ink-primary); color: var(--bg-canvas); }
+.videoForm { display: flex; gap: 6px; }
+.videoForm input { min-width: 0; flex: 1; border: 1px solid var(--border-hairline); padding: 6px 8px; border-radius: 4px; font: inherit; font-size: 0.75rem; }
+#open { margin-top: 8px; border: 1px solid var(--border-bold); background: var(--ink-primary); color: var(--bg-canvas); padding: 6px 10px; border-radius: 4px; cursor: pointer; font: inherit; font-size: 0.75rem; }
+#mask { background: rgba(20,20,19,.68); position: fixed; inset: 0; z-index: 50; }
+#mask.hidden, #modal.hidden { display: none; }
+#modal { background: var(--bg-canvas); width: min(560px, 90vw); padding: 12px; position: absolute; top: 12%; left: 50%; transform: translateX(-50%); }
+#youtube_box iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+#close { width: 100%; margin-top: 8px; border: 1px solid var(--border-bold); background: var(--ink-primary); color: var(--bg-canvas); padding: 7px; cursor: pointer; }
+.task-link { color: inherit; text-decoration: none; }
+.task-link:hover { text-decoration: underline; }
+.workspace > * { min-width: 0; }
+.main-stage { min-width: 0; }

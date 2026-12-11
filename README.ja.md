@@ -21,6 +21,8 @@
 npx sass --no-source-map scss/style.scss css/style.css
 ```
 
+エントリーポイントから、デザイントークン・リセット・共通UI・ナビゲーション・タスク・パネル・連携機能・レスポンシブ規則のSassモジュールを読み込みます。
+
 ## 機能
 
 - **アカウント**: 新規登録とログイン。パスワードは `password_hash` でハッシュ化し、`password_verify` で照合
