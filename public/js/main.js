@@ -10,7 +10,7 @@
   const urlInput = document.getElementById('newTaskUrl');
   const search = document.getElementById('searchInput');
   let shapeFilter = 'all';
-  let viewMode = 'today';
+  let viewMode = 'all';
   let editingId = null;
   const shapes = ['circle', 'square', 'line'];
 
@@ -36,6 +36,23 @@
     } catch {
       return '';
     }
+  };
+  const createTaskTitle = (title, url) => {
+    const titleElement = document.createElement('span');
+    titleElement.className = 'task-title';
+    const safeUrl = safeTaskUrl(url);
+    if (safeUrl) {
+      const link = document.createElement('a');
+      link.className = 'task-link';
+      link.href = safeUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = title;
+      titleElement.appendChild(link);
+    } else {
+      titleElement.textContent = title;
+    }
+    return titleElement;
   };
 
   function render() {
@@ -65,7 +82,7 @@
     document.getElementById('statDone').textContent = done;
     document.getElementById('taskCounter').textContent = `${done} / ${total} Completed`;
     document.getElementById('completionRateText').textContent = `${total ? Math.round(done / total * 100) : 0}% Done`;
-    document.getElementById('viewHeading').textContent = viewMode === 'active' ? 'IN PROGRESS' : viewMode === 'all' ? 'ALL TASKS' : 'TODAY';
+    document.getElementById('viewHeading').textContent = viewMode === 'active' ? 'IN PROGRESS' : 'ALL TASKS';
     document.getElementById('mcmCircle1').style.transform = `scale(${0.88 + Math.min(total, 5) * 0.04})`;
     document.getElementById('mcmCircle2').style.transform = `scale(${0.88 + (total ? done / total : 0) * 0.22})`;
     document.getElementById('mcmRect1').style.transform = `scale(${0.88 + Math.min(all.filter(c => c.dataset.shape === 'square').length, 5) * 0.04})`;
@@ -81,19 +98,7 @@
     card.dataset.completed = '0';
     card.dataset.shape = 'circle';
     card.innerHTML = '<div class="task-left"><div class="bauhaus-marker" title="Change form"><div class="shape-circle"></div></div><div class="task-content"><div class="task-title-row"><span class="task-title"></span></div><div class="task-meta"><span class="yellow-accent-bar"></span><span class="task-tag">Task</span><span class="task-date-badge">Today</span></div></div></div><div class="task-actions"><button type="button" class="icon-action edit" title="Edit task">✎</button><button type="button" class="icon-action delete" title="Delete task">×</button><button type="button" class="checkbox-box" aria-label="Toggle completed"></button></div>';
-    const titleEl = card.querySelector('.task-title');
-    const safeUrl = safeTaskUrl(url);
-    if (safeUrl) {
-      const link = document.createElement('a');
-      link.className = 'task-link';
-      link.href = safeUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = title;
-      titleEl.appendChild(link);
-    } else {
-      titleEl.textContent = title;
-    }
+    card.querySelector('.task-title').replaceWith(createTaskTitle(title, url));
     list.prepend(card);
     bindCard(card);
   }
@@ -139,21 +144,7 @@
         saving = true;
         request('update', { id: card.dataset.id, title: value, urls: card.dataset.url }).then(() => {
           card.dataset.title = value;
-          const newTitle = document.createElement('span');
-          newTitle.className = 'task-title';
-          const safeUrl = safeTaskUrl(card.dataset.url);
-          if (safeUrl) {
-            const link = document.createElement('a');
-            link.className = 'task-link';
-            link.href = safeUrl;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.textContent = value;
-            newTitle.appendChild(link);
-          } else {
-            newTitle.textContent = value;
-          }
-          input.replaceWith(newTitle);
+          input.replaceWith(createTaskTitle(value, card.dataset.url));
           editingId = null;
         }).catch(error => {
           saving = false;
@@ -161,7 +152,22 @@
           input.focus();
         });
       };
-      input.addEventListener('keydown', event => { if (event.key === 'Enter') save(); if (event.key === 'Escape') render(); });
+      const cancel = () => {
+        if (!input.isConnected || saving) return;
+        input.removeEventListener('blur', save);
+        input.replaceWith(createTaskTitle(card.dataset.title, card.dataset.url));
+        editingId = null;
+      };
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          save();
+        }
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          cancel();
+        }
+      });
       input.addEventListener('blur', save);
     });
   }
@@ -201,10 +207,11 @@
       input.value = '';
     }).catch(error => alert(error.message));
   });
-  document.getElementById('resetDemoBtn').addEventListener('click', () => {
+  document.getElementById('resetViewBtn').addEventListener('click', () => {
     search.value = '';
     shapeFilter = 'all';
-    viewMode = 'today';
+    viewMode = 'all';
+    document.querySelectorAll('.nav-btn[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === 'all'));
     document.querySelectorAll('.pill[data-shape-filter]').forEach(item => item.classList.toggle('active', item.dataset.shapeFilter === 'all'));
     render();
   });

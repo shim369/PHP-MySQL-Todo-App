@@ -63,22 +63,19 @@ $videoList = json_decode($videos, true) ?: [];
 
   <div class="workspace" id="app" data-token="<?= Utils::h($_SESSION['token']); ?>">
     <nav class="sidebar" aria-label="Primary Views">
-      <button class="nav-btn active" data-view="today" title="Today's Focus">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2L3 10.5v9.5a1 1 0 001 1h5.5v-6h5v6H20a1 1 0 001-1v-9.5L12 3.2z"/></svg>
-      </button>
-      <button class="nav-btn" data-view="all" title="All Schedule">
+      <button class="nav-btn active" data-view="all" title="All Tasks" aria-label="All tasks">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       </button>
-      <button class="nav-btn" data-view="active" title="In Progress">
+      <button class="nav-btn" data-view="active" title="In Progress" aria-label="In progress">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
       </button>
-      <button class="nav-btn" id="resetDemoBtn" title="Reset View">
+      <button class="nav-btn" id="resetViewBtn" title="Reset Filters" aria-label="Reset filters">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a2 2 0 00-1.51 1z"/></svg>
       </button>
     </nav>
 
     <main class="main-stage">
-      <div class="stage-header"><div><h1 class="stage-title" id="viewHeading">TODAY</h1><p class="stage-subtitle" id="viewDateSub">Modernist task architecture</p></div></div>
+      <div class="stage-header"><div><h1 class="stage-title" id="viewHeading">ALL TASKS</h1><p class="stage-subtitle" id="viewDateSub">Modernist task architecture</p></div></div>
       <form class="composer" id="mainForm" autocomplete="off">
         <input type="text" name="title" id="newTaskInput" class="composer-input" placeholder="Add a new task..." required>
         <input type="url" name="urls" id="newTaskUrl" class="date-picker" placeholder="Optional URL" aria-label="Task URL">
