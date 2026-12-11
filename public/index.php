@@ -18,7 +18,8 @@ if (!$result || $logout) {
 
 $login_user = $_SESSION['login_user'];
 $pdo = Database::getInstance();
-$todo = new Todo($pdo);
+$userId = (int) $login_user['id'];
+$todo = new Todo($pdo, $userId);
 $todo->processPost();
 $todos = $todo->getAll();
 $videos = $todo->getVideoAll();

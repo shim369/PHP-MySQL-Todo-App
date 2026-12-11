@@ -3,15 +3,17 @@
 // 開発の規模が大きくなるとクラス名が衝突しないように名前空間を設定しておく
 namespace MyApp;
 
-class todo
+class Todo
 {
   // コンストトラクタに渡す$pdoはプロパティとして保持して他のメソッドで使うためにここで宣言しておく
   private \PDO $pdo;
+  private int $userId;
   //引数に$pdoを渡したコンストラクタを定義
-  public function __construct(\PDO $pdo)
+  public function __construct(\PDO $pdo, int $userId)
   {
     // 引数をプロパティに代入する
     $this->pdo = $pdo;
+    $this->userId = $userId;
     //CSRF対策。 トークンを作ってセッションに仕込む
     Token::create();
   }
@@ -71,8 +73,9 @@ class todo
     }
     // 空文字でなければデータを追加する。prepareメソッドでSQL文を指定する。
     // INSERTでレコードを挿入。
-    $stmt = $this->pdo->prepare("INSERT INTO todos (title,urls) VALUES (:title,:urls)");
+    $stmt = $this->pdo->prepare("INSERT INTO todos (user_id,title,urls) VALUES (:user_id,:title,:urls)");
     // 値を紐づけるために、型の指定ができるbindValueを使用し、titleのプレースホルダーに対して、titleの値を割り当て、文字列型を指定する。
+    $stmt->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
     $stmt->bindValue('title', $title, \PDO::PARAM_STR);
     $stmt->bindValue('urls', $urls, \PDO::PARAM_STR);
     // レコードの追加を実行
@@ -82,22 +85,25 @@ class todo
 
   private function toggle() {
     //送信されてきたidを取得する
-    $id = filter_input(INPUT_POST,'id');
-    if(empty($id)) {
-      return;
+    $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+    if (!$id) {
+      http_response_code(400);
+      exit;
     }
 
-    $stmt = $this->pdo->prepare("SELECT * FROM todos WHERE id = :id");
+    $stmt = $this->pdo->prepare("SELECT is_done FROM todos WHERE id = :id AND user_id = :user_id");
     $stmt->bindValue('id', $id, \PDO::PARAM_INT);
+    $stmt->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
     $stmt->execute();
     $todo = $stmt->fetch();
     if (empty($todo)) {
-      header('HTTP', true, 404); // HTTP Status Code
+      http_response_code(404);
       exit;
     }
   //チェックボッスに変化があると（チェックを入れると）チェックボックスのformでidが送信され、テーブルのis_doneカラムにtrueが入る。formの送信イベントはmain.jsに記載。
-    $stmt = $this->pdo->prepare("UPDATE todos SET is_done = NOT is_done WHERE id = :id");
+    $stmt = $this->pdo->prepare("UPDATE todos SET is_done = NOT is_done WHERE id = :id AND user_id = :user_id");
     $stmt->bindValue('id', $id, \PDO::PARAM_INT);
+    $stmt->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
     $stmt->execute();
 
     return (bool) !$todo->is_done;
@@ -113,14 +119,16 @@ class todo
       exit;
     }
 
-    $stmt = $this->pdo->prepare("UPDATE todos SET title = :title, urls = :urls WHERE id = :id");
+    $stmt = $this->pdo->prepare("UPDATE todos SET title = :title, urls = :urls WHERE id = :id AND user_id = :user_id");
     $stmt->bindValue('title', $title, \PDO::PARAM_STR);
     $stmt->bindValue('urls', $urls, \PDO::PARAM_STR);
     $stmt->bindValue('id', $id, \PDO::PARAM_INT);
+    $stmt->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
     $stmt->execute();
     if ($stmt->rowCount() === 0) {
-      $exists = $this->pdo->prepare("SELECT 1 FROM todos WHERE id = :id");
+      $exists = $this->pdo->prepare("SELECT 1 FROM todos WHERE id = :id AND user_id = :user_id");
       $exists->bindValue('id', $id, \PDO::PARAM_INT);
+      $exists->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
       $exists->execute();
       if (!$exists->fetchColumn()) {
         http_response_code(404);
@@ -140,22 +148,29 @@ class todo
 
   private function delete() {
     //送信されてきたidを取得する
-    $id = filter_input(INPUT_POST,'id');
-    if(empty($id)) {
-      return;
+    $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+    if (!$id) {
+      http_response_code(400);
+      exit;
     }
     //チェックボッスに変化があると（チェックを入れると）チェックボックスのformでidが送信され、テーブルのis_doneカラムにtrueが入る。formの送信イベントはmain.jsに記載。idなどの「値」を埋め込むSQLの場合、セキュリティのために、プリペアドステートメントでSQLを安全に処理できるようにする。
-    $stmt = $this->pdo->prepare("DELETE FROM todos WHERE id = :id");
+    $stmt = $this->pdo->prepare("DELETE FROM todos WHERE id = :id AND user_id = :user_id");
     //>execute()で値を埋め込むだけだと、文字列になるので、明示的に型を指定する場合、bindValueで型指定する
     $stmt->bindValue('id', $id, \PDO::PARAM_INT);
+    $stmt->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
     //値を埋め込む処理。//execute関数とは、PHPの標準関数でプリペアドステートメントを実行する際に使われる関数です。プリペアドステートメントは、SQL文で値が変わる可能性がある箇所に対して、変数のように別の文字列を入れておき、後で置き換える仕組みです。SQLインジェクションの対策としても使われています。
     $stmt->execute();
+    if ($stmt->rowCount() === 0) {
+      http_response_code(404);
+    }
   }
 
   private function purge()
   {
-    //値を埋め込まないSQLでは、queryでOK
-    $this->pdo->query("DELETE FROM todos WHERE is_done = 1");
+    //ログイン中のユーザーが所有する完了済みタスクだけを削除する
+    $stmt = $this->pdo->prepare("DELETE FROM todos WHERE user_id = :user_id AND is_done = 1");
+    $stmt->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
+    $stmt->execute();
   }
 
 
@@ -164,7 +179,9 @@ class todo
   public function getAll()
   {
     // PDOからまだdoneになっていないレコードを取得
-    $stmt = $this->pdo->query("SELECT * FROM todos ORDER BY id DESC");
+    $stmt = $this->pdo->prepare("SELECT * FROM todos WHERE user_id = :user_id ORDER BY id DESC");
+    $stmt->bindValue('user_id', $this->userId, \PDO::PARAM_INT);
+    $stmt->execute();
     // SQL文の結果が帰ってくる
     $todos = $stmt->fetchAll();
     return $todos;
