@@ -25,7 +25,7 @@ session_destroy();
 </head>
 <body class="auth-page">
   <header class="topbar">
-    <a href="<?= \APP_BASE_PATH ?>/login_form.php" class="brand">SYNTHESIS</a>
+    <a href="<?= \APP_BASE_PATH ?>/login_form.php" class="brand">Todo App</a>
     <nav class="top-nav" aria-label="Header Navigation">
       <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="<?= \APP_BASE_PATH ?>/signup_form.php">Sign Up</a>

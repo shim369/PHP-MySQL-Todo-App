@@ -27,7 +27,7 @@ unset($_SESSION['signup_err']);
 </head>
 <body class="auth-page signup-page">
   <header class="topbar">
-    <a href="<?= \APP_BASE_PATH ?>/login_form.php" class="brand">SYNTHESIS</a>
+    <a href="<?= \APP_BASE_PATH ?>/login_form.php" class="brand">Todo App</a>
     <nav class="top-nav" aria-label="Header Navigation">
       <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="#study">Study</a>

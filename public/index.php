@@ -44,7 +44,7 @@ $videoList = json_decode($videos, true) ?: [];
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-dot"></span>SYNTHESIS</div>
+    <div class="brand"><span class="brand-dot"></span>Todo App</div>
     <div class="topbar-actions">
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

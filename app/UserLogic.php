@@ -92,8 +92,7 @@ class UserLogic
   }
   /**
    * ログインチェック
-   * @param void
-   * @return bool $result
+   * @return bool
    */
   public static function checkLogin()
   {

@@ -1,3 +1,9 @@
+<?php
+$headerResult = $result ?? false;
+$headerLogout = $logout ?? false;
+$showLogout = $headerResult && !$headerLogout;
+$showLogin = !$headerResult || $headerLogout;
+?>
 <header class="header">
   <h1><a href="<?= \APP_BASE_PATH ?>/">Todo App</a></h1>
   <nav class="pc-menu">
@@ -12,14 +18,14 @@
         <li><a href="https://prog-8.com/dashboard" target="_blank">Progate</a></li>
       </ul>
     </li>
-    <?php if($result && !$logout): ?>
+    <?php if($showLogout): ?>
     <li>
         <form action="<?= \APP_BASE_PATH ?>/logout.php" method="POST">
           <input class="logout red" type="submit" name="logout" value="Logout">
         </form>
     </li>
     <?php endif ?>
-    <?php if(!$result || $logout): ?>
+    <?php if($showLogin): ?>
     <li><a href="<?= \APP_BASE_PATH ?>/login_form.php" class="login red">Login</a></li>
     <?php endif ?>
   </ul>
@@ -37,7 +43,7 @@
       <li><a href="https://leetcode.com/" target="_blank">LeetCode</a></li>
       <li><a href="https://jsprimer.net/" target="_blank">JavaScript Primer</a></li>
       <li><a href="https://prog-8.com/dashboard" target="_blank">Progate</a></li>
-    <?php if($result && !$logout): ?>
+    <?php if($showLogout): ?>
       <li>
         <span>
           <form action="<?= \APP_BASE_PATH ?>/logout.php" method="POST">
@@ -46,7 +52,7 @@
         </span>
       </li>
     <?php endif ?>
-    <?php if(!$result || $logout): ?>
+    <?php if($showLogin): ?>
     <li><a href="<?= \APP_BASE_PATH ?>/login_form.php" class="login red">Login</a></li>
     <?php endif ?>
     </ul>
