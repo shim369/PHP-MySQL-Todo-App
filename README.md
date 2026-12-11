@@ -21,7 +21,7 @@ The stylesheet is generated from `scss/style.scss` without a source map:
 npx sass --no-source-map scss/style.scss css/style.css
 ```
 
-The entry point uses Sass modules for design tokens, resets, shared styles, navigation, tasks, panels, integrations and responsive rules.
+The entry point uses Sass modules for design tokens, resets, shared and login styles, navigation, tasks, panels, integrations and responsive rules.
 
 ## Features
 

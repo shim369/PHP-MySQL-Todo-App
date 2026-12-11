@@ -10,13 +10,29 @@ $palette: (
   "bauhaus-red": #D64531,
   "bauhaus-blue": #2F5D9F,
   "bauhaus-yellow": #DFB23C,
-  "mcm-ochre": #C9A23F
+  "mcm-ochre": #C9A23F,
+  "login-bg-canvas": #F5F2EA,
+  "login-bg-card": #F8F6F0,
+  "login-bg-input": #F2EFE6,
+  "login-bg-shape-subtle": #E3DBCA,
+  "login-ink-secondary": #4A4945,
+  "login-border-hairline": #5A5852,
+  "login-bauhaus-red": #C8523B,
+  "login-bauhaus-red-hover": #B2442E,
+  "login-bauhaus-blue": #2F5D9F,
+  "login-mcm-sage": #8A9A86,
+  "login-mcm-terracotta": #D58663,
+  "login-mcm-ochre": #C9A23F,
+  "login-submit": #D2693B,
+  "login-submit-hover": #BF592D
 );
 
 $layout: (
   "topbar-height": 68px,
   "sidebar-width": 72px,
-  "rightpanel-width": 360px
+  "rightpanel-width": 360px,
+  "login-topbar-height": 76px,
+  "login-sidebar-width": 74px
 );
 
 :root {
