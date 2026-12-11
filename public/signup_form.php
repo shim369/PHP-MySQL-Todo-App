@@ -30,41 +30,13 @@ unset($_SESSION['signup_err']);
     <a href="<?= \APP_BASE_PATH ?>/login_form.php" class="brand">Todo App</a>
     <nav class="top-nav" aria-label="Header Navigation">
       <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="#study">Study</a>
+      <a href="#signup" class="active" aria-current="page">Sign Up</a>
       <a href="<?= \APP_BASE_PATH ?>/login_form.php">Login</a>
     </nav>
   </header>
 
   <div class="workspace">
-    <aside class="sidebar" aria-label="Workspace Rail">
-      <div class="rail-icon active" aria-hidden="true" title="Home">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3.2L3 10.5v9.5a1 1 0 001 1h5.5v-6h5v6H20a1 1 0 001-1v-9.5L12 3.2z"/>
-        </svg>
-      </div>
-      <div class="rail-icon" aria-hidden="true" title="Schedule">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-          <circle cx="15.5" cy="15.5" r="2" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="rail-icon" aria-hidden="true" title="Focus Mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-        </svg>
-      </div>
-      <div class="rail-icon" aria-hidden="true" title="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
-        </svg>
-      </div>
-    </aside>
-
-    <main class="auth-stage">
+    <main class="auth-stage" id="signup">
       <div class="card-wrapper">
         <div class="bg-shape-tl" aria-hidden="true"></div>
         <div class="bg-shape-tr" aria-hidden="true"></div>
