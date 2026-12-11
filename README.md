@@ -5,8 +5,8 @@
 A Todo app written in plain PHP (no framework) with MySQL, user accounts and a Pomodoro timer.
 After logging in you can manage tasks on one page, run a 25-minute work timer, and play a random YouTube video as background music.
 
-![SYNTHESIS Todo app](screenshots/synthesis-todo-app.png)
-![SYNTHESIS signup page](screenshots/synthesis-signup.png)
+![Todo App dashboard](screenshots/todo-app-dashboard.png)
+![Todo App signup page](screenshots/todo-app-signup.png)
 
 | | Stack |
 |---|---|

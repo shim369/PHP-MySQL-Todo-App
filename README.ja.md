@@ -5,8 +5,8 @@
 フレームワークを使わずに素の PHP と MySQL で作った、ユーザー登録とポモドーロタイマーつきの Todo アプリです。
 ログインすると、1つの画面でタスクを管理しながら、25分の作業タイマーを動かし、ランダムな YouTube 動画を BGM として流せます。
 
-![SYNTHESIS Todo アプリの画面](screenshots/synthesis-todo-app.png)
-![SYNTHESIS サインアップ画面](screenshots/synthesis-signup.png)
+![Todo App の画面](screenshots/todo-app-dashboard.png)
+![Todo App サインアップ画面](screenshots/todo-app-signup.png)
 
 | | 技術 |
 |---|---|
