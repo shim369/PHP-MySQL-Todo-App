@@ -1,0 +1,46 @@
+# PHP × MySQL Todo App
+
+[English](README.md) | **日本語**
+
+フレームワークを使わずに素の PHP と MySQL で作った、ユーザー登録とポモドーロタイマーつきの Todo アプリです。
+ログインすると、1つの画面でタスクを管理しながら、25分の作業タイマーを動かし、ランダムな YouTube 動画を BGM として流せます。
+
+| | 技術 |
+|---|---|
+| サーバー | PHP(フレームワークなし)/ PDO のプリペアドステートメント |
+| データベース | MySQL |
+| フロントエンド | JavaScript(fetch による Ajax)/ SCSS / Material Icons |
+
+## 機能
+
+- **アカウント**: 新規登録とログイン。パスワードは `password_hash` でハッシュ化し、`password_verify` で照合
+- **Todo**: 追加(タイトルと URL)・完了の切り替え・削除・完了分の一括削除を、ページを再読み込みせずに行う
+- **ポモドーロタイマー**: 25分のカウントダウン(スタート・ストップ・リセット)。時間になると音で知らせる
+- **YouTube**: 一覧からランダムに選んだ動画を埋め込んで表示
+- **セキュリティ**: セッションに入れた CSRF トークンの照合、`htmlspecialchars` による出力のエスケープ、名前空間つきのクラスの自動読み込み
+
+## 起動方法
+
+データベースとテーブルを作ります。
+
+```sql
+CREATE DATABASE todo CHARACTER SET utf8mb4;
+USE todo;
+CREATE TABLE todos (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  is_done BOOL DEFAULT false,
+  title VARCHAR(255),
+  urls VARCHAR(255)
+);
+CREATE TABLE users (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255),
+  email VARCHAR(255) UNIQUE,
+  password VARCHAR(255)
+);
+```
+
+接続情報は環境変数(`DB_DSN`・`DB_USER`・`DB_PASS`)から読みます。
+省略すると `mysql:host=localhost;dbname=todo;charset=utf8mb4`・`root`・空のパスワードになります。
+
+XAMPP や MAMP の `htdocs/todo/` に置き(リンクは `/todo/` のパスを前提にしています)、`http://localhost/todo/` を開きます。
