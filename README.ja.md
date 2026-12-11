@@ -7,6 +7,7 @@
 
 ![Todo App の画面](screenshots/todo-app-dashboard.png)
 ![Todo App サインアップ画面](screenshots/todo-app-signup.png)
+![Todo App ログアウト画面](screenshots/todo-app-logout.png)
 
 | | 技術 |
 |---|---|
@@ -26,7 +27,7 @@ npx sass --no-source-map scss/style.scss public/css/style.css
 
 ## 機能
 
-- **アカウント**: 新規登録とログイン。パスワードは `password_hash` でハッシュ化し、`password_verify` で照合
+- **アカウント**: 新規登録とログイン。Todoはアカウントごとに分離し、パスワードは `password_hash` でハッシュ化して `password_verify` で照合
 - **Todo**: 追加(タイトルと URL)・完了の切り替え・削除・完了分の一括削除を、ページを再読み込みせずに行う
 - **ポモドーロタイマー**: 25分のカウントダウン(スタート・ストップ・リセット)。時間になると音で知らせる
 - **YouTube**: 一覧からランダムに選んだ動画を埋め込んで表示
@@ -39,23 +40,28 @@ npx sass --no-source-map scss/style.scss public/css/style.css
 ```sql
 CREATE DATABASE todo CHARACTER SET utf8mb4;
 USE todo;
+CREATE TABLE users (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL
+);
 CREATE TABLE todos (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
   is_done BOOL DEFAULT false,
-  title VARCHAR(255),
-  urls VARCHAR(255)
+  title VARCHAR(255) NOT NULL,
+  urls VARCHAR(255),
+  INDEX idx_todos_user_id (user_id),
+  CONSTRAINT fk_todos_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 CREATE TABLE videos (
   yid INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   youtubeId CHAR(11) NOT NULL
 );
-CREATE TABLE users (
-  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(255),
-  email VARCHAR(255) UNIQUE,
-  password VARCHAR(255)
-);
 ```
+
+Todo は作成したアカウントに紐づきます。既存DBでは [`mysql/migrations/001_add_todo_user_scope.sql`](mysql/migrations/001_add_todo_user_scope.sql) を実行し、既存行の `user_id` に正しい所有者のIDを設定してから `NOT NULL` に変更してください。未割当の行は削除されず、どのアカウントにも表示されません。
 
 `.env.example` を `.env` にコピーし、ローカルDBの接続情報を設定してください。`.env` はGit管理対象外です。認証情報をコミットしたり共有したりしないでください。サーバー環境変数が設定されている場合は `.env` より優先されます。
 初期値は `mysql:host=localhost;dbname=todo;charset=utf8mb4`・`root`・空のパスワードです。

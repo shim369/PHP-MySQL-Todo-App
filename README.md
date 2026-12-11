@@ -7,6 +7,7 @@ After logging in you can manage tasks on one page, run a 25-minute work timer, a
 
 ![Todo App dashboard](screenshots/todo-app-dashboard.png)
 ![Todo App signup page](screenshots/todo-app-signup.png)
+![Todo App logout confirmation](screenshots/todo-app-logout.png)
 
 | | Stack |
 |---|---|
@@ -26,7 +27,7 @@ The entry point uses Sass modules for design tokens, resets, shared authenticati
 
 ## Features
 
-- **Accounts**: sign up and log in. Passwords are hashed with `password_hash` and checked with `password_verify`
+- **Accounts**: sign up and log in, with each account restricted to its own todos. Passwords are hashed with `password_hash` and checked with `password_verify`
 - **Todos**: add (title and URL), toggle done, delete, and purge all completed tasks without reloading the page
 - **Pomodoro timer**: 25-minute countdown with start, stop and reset, and a beep when time is up
 - **YouTube**: a random video from a list is embedded on the page
@@ -39,23 +40,28 @@ Create the database and tables.
 ```sql
 CREATE DATABASE todo CHARACTER SET utf8mb4;
 USE todo;
+CREATE TABLE users (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL
+);
 CREATE TABLE todos (
   id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
   is_done BOOL DEFAULT false,
-  title VARCHAR(255),
-  urls VARCHAR(255)
+  title VARCHAR(255) NOT NULL,
+  urls VARCHAR(255),
+  INDEX idx_todos_user_id (user_id),
+  CONSTRAINT fk_todos_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 CREATE TABLE videos (
   yid INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   youtubeId CHAR(11) NOT NULL
 );
-CREATE TABLE users (
-  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(255),
-  email VARCHAR(255) UNIQUE,
-  password VARCHAR(255)
-);
 ```
+
+Each Todo belongs to the account that created it. For an existing database, run [`mysql/migrations/001_add_todo_user_scope.sql`](mysql/migrations/001_add_todo_user_scope.sql), then assign any legacy rows to their correct account before making `user_id` `NOT NULL`. Rows left unassigned are hidden from all accounts and are not deleted.
 
 Copy `.env.example` to `.env` and set your local database credentials. `.env` is ignored by Git and must not contain credentials that are committed or shared. Values supplied by the server environment take precedence over `.env`.
 The defaults are `mysql:host=localhost;dbname=todo;charset=utf8mb4`, `root` and an empty password.
