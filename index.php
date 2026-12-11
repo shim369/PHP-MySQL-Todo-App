@@ -95,7 +95,7 @@ $videoList = json_decode($videos, true) ?: [];
       </div>
       <div class="task-list" id="taskList">
         <?php foreach ($todos as $todoItem) :
-          $taskUrl = $todoItem->urls;
+          $taskUrl = (string) ($todoItem->urls ?? '');
           $safeTaskUrl = in_array(strtolower((string) parse_url($taskUrl, PHP_URL_SCHEME)), ['http', 'https'], true) ? $taskUrl : '';
         ?>
           <div class="task-card<?= $todoItem->is_done ? ' completed' : ''; ?>"
