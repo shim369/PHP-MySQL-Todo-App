@@ -4,8 +4,8 @@ $breakpoints: (
   "tablet": 1120px,
   "mobile": 768px,
   "compact": 360px,
-  "login-tablet": 860px,
-  "login-mobile": 640px
+  "auth-tablet": 860px,
+  "auth-mobile": 640px
 );
 
 @mixin below($breakpoint) {

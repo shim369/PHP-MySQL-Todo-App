@@ -10,7 +10,8 @@ function connect()
         ]);
         return $pdo;
       } catch (\PDOException $e) {
-        echo '接続失敗です！'. $e->getMessage();
-        exit();
+        error_log('Database connection failed: ' . $e->getMessage());
+        http_response_code(500);
+        exit('データベースに接続できません。');
     }
 }

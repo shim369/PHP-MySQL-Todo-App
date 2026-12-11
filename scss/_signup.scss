@@ -1,0 +1,63 @@
+@use "mixin" as mixins;
+
+.signup-page {
+  overflow-x: clip;
+
+  .auth-stage {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .card-header {
+    margin-bottom: 26px;
+  }
+
+  .field-group {
+    margin-bottom: 18px;
+  }
+
+  .field-label {
+    margin-bottom: 6px;
+    font-size: 0.96rem;
+  }
+
+  .field-input {
+    height: 44px;
+    font-size: 0.96rem;
+  }
+
+  .btn-mode-toggle {
+    padding: 10px 26px;
+  }
+
+  .submit-row {
+    margin-top: 26px;
+  }
+
+  .status-toast {
+    margin: 18px 0 0;
+  }
+
+  .field-hint {
+    margin-top: 6px;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+  }
+}
+
+@include mixins.below("auth-mobile") {
+  .signup-page {
+    .btn-mode-toggle {
+      padding: 8px 18px;
+      font-size: 0.88rem;
+    }
+  }
+}
+
+@include mixins.below("compact") {
+  .signup-page {
+    .btn-mode-toggle {
+      padding: 8px 12px;
+    }
+  }
+}

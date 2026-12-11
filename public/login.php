@@ -1,6 +1,6 @@
 <?php
 namespace MyApp;
-require_once(__DIR__ . '/UserLogic.php');
+require_once(__DIR__ . '/../app/UserLogic.php');
 
 
 $errs = [];
@@ -24,7 +24,7 @@ if(count($errs) > 0) {
 //ログイン成功時の処理
 $result = UserLogic::login($email,$password);
 if($result) {
-  header('Location: /todo/index.php');
+  header('Location: ' . \APP_BASE_PATH . '/index.php');
   return;
 }
 //ログイン失敗時の処理

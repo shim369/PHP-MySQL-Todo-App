@@ -1,11 +1,11 @@
 <?php
 namespace MyApp;
-require_once(__DIR__ . '/../common.php');
-require_once(__DIR__ . '/UserLogic.php');
+require_once(__DIR__ . '/../app/views/common.php');
+require_once(__DIR__ . '/../app/UserLogic.php');
 
 $result = UserLogic::checkLogin();
 if($result) {
-  header('Location: /todo/index.php');
+  header('Location: ' . \APP_BASE_PATH . '/index.php');
   return;
 }
 $err = $_SESSION;
@@ -20,15 +20,15 @@ session_destroy();
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>ログイン | <?php echo \TODO_APP_TITLE; ?></title>
-  <?php include('../head.php') ?>
-  <script src="/todo/js/login.js" defer></script>
+  <?php include(__DIR__ . '/../app/views/head.php') ?>
+  <script src="<?= \APP_BASE_PATH ?>/js/auth.js" defer></script>
 </head>
-<body class="login-page">
+<body class="auth-page">
   <header class="topbar">
-    <a href="/todo/app/login_form.php" class="brand">SYNTHESIS</a>
+    <a href="<?= \APP_BASE_PATH ?>/login_form.php" class="brand">SYNTHESIS</a>
     <nav class="top-nav" aria-label="Header Navigation">
       <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="signup_form.php">Sign Up</a>
+      <a href="<?= \APP_BASE_PATH ?>/signup_form.php">Sign Up</a>
       <a href="#login" class="active" aria-current="page">Login</a>
     </nav>
   </header>
@@ -68,7 +68,7 @@ session_destroy();
         <div class="bg-shape-tr" aria-hidden="true"></div>
         <div class="bg-shape-bl" aria-hidden="true"></div>
 
-        <section class="login-card" aria-labelledby="formHeading">
+        <section class="auth-card" aria-labelledby="formHeading">
           <div class="card-arc-bl" aria-hidden="true"></div>
           <svg class="card-mcm-motif" viewBox="0 0 240 210" aria-hidden="true">
             <circle class="motif-sand" cx="215" cy="195" r="145"/>
@@ -87,7 +87,7 @@ session_destroy();
               </svg>
               <h1 class="form-title" id="formHeading">Login Form</h1>
             </div>
-            <a href="signup_form.php" class="btn-mode-toggle">Sign Up</a>
+            <a href="<?= \APP_BASE_PATH ?>/signup_form.php" class="btn-mode-toggle">Sign Up</a>
           </div>
 
           <?php if (isset($err['msg']) || isset($err['email']) || isset($err['password'])): ?>
@@ -148,6 +148,6 @@ session_destroy();
       </div>
     </main>
   </div>
-<?php include('../common_footer.php') ?>
+<?php include(__DIR__ . '/../app/views/common_footer.php') ?>
 </body>
 </html>

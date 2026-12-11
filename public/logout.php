@@ -2,8 +2,8 @@
 
 namespace MyApp;
 
-require_once(__DIR__ . '/../common.php'); 
-require_once(__DIR__ . '/UserLogic.php');
+require_once(__DIR__ . '/../app/views/common.php');
+require_once(__DIR__ . '/../app/UserLogic.php');
 
 $logout = filter_input(INPUT_POST, 'logout');
 
@@ -25,11 +25,11 @@ UserLogic::logout();
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>ログアウト | <?php echo \TODO_APP_TITLE; ?></title>
-	<?php include('../head.php') ?>
+	<?php include(__DIR__ . '/../app/views/head.php') ?>
 </head>
 <body>
   <div id="app">
-    <?php include('../header.php') ?>
+    <?php include(__DIR__ . '/../app/views/header.php') ?>
     <div class="container">
     <main class="main">
       <section class="add-list common-box">
@@ -45,6 +45,6 @@ UserLogic::logout();
     </main>
     </div>
     </div>
-	<?php include('../common_footer.php') ?>
+	<?php include(__DIR__ . '/../app/views/common_footer.php') ?>
 </body>
 </html>

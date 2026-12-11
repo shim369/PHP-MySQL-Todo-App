@@ -1,9 +1,9 @@
 <?php
 namespace MyApp;
 
-require_once(__DIR__ . '/app/config.php');
-require_once(__DIR__ . '/app/UserLogic.php');
-require_once(__DIR__ . '/common.php');
+require_once(__DIR__ . '/../app/config.php');
+require_once(__DIR__ . '/../app/UserLogic.php');
+require_once(__DIR__ . '/../app/views/common.php');
 
 use MyApp\Database;
 use MyApp\Todo;
@@ -12,7 +12,7 @@ use MyApp\Utils;
 $result = UserLogic::checkLogin();
 $logout = filter_input(INPUT_POST, 'logout');
 if (!$result || $logout) {
-  header('Location: /todo/app/login_form.php');
+  header('Location: ' . \APP_BASE_PATH . '/login_form.php');
   return;
 }
 
@@ -30,7 +30,7 @@ $videoList = json_decode($videos, true) ?: [];
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <title><?php echo \TODO_APP_TITLE; ?></title>
-  <?php include('head.php') ?>
+  <?php include(__DIR__ . '/../app/views/head.php') ?>
   <script>
     function selectYoutube() {
       const videos = <?php echo json_encode($videoList, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
@@ -55,7 +55,7 @@ $videoList = json_decode($videos, true) ?: [];
       <div class="session-actions">
         <div><div class="user-label">WORKSPACE PROFILE</div><div class="user-name"><?php echo Utils::h($login_user['name']); ?></div></div>
         <div class="avatar" title="Workspace Profile"><?php echo Utils::h(strtoupper(substr($login_user['name'], 0, 2))); ?></div>
-        <form action="/todo/app/logout.php" method="POST"><input type="submit" name="logout" value="Logout"></form>
+        <form action="<?= \APP_BASE_PATH ?>/logout.php" method="POST"><input type="submit" name="logout" value="Logout"></form>
       </div>
     </div>
   </header>
@@ -137,6 +137,6 @@ $videoList = json_decode($videos, true) ?: [];
     </aside>
   </div>
   <div id="mask" class="hidden"><section id="modal" class="hidden"><div id="youtube_box"></div><button id="close" type="button">Close</button></section></div>
-<?php include('common_footer.php') ?>
+<?php include(__DIR__ . '/../app/views/common_footer.php') ?>
 </body>
 </html>

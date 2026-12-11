@@ -22,7 +22,10 @@ define('DB_NAME', 'todo');
 define('DB_USER', getenv('DB_USER') ?: 'root');
 define('DB_PASS', getenv('DB_PASS') ?: '');
 // 動作環境をローカルから移す時のためにURLを定数にする
-define('SITE_URL', 'http://' . $_SERVER['HTTP_HOST']);
+define('SITE_URL', 'http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost'));
+
+$scriptDirectory = str_replace('\\', '/', dirname((string) ($_SERVER['SCRIPT_NAME'] ?? '')));
+define('APP_BASE_PATH', $scriptDirectory === '/' || $scriptDirectory === '.' ? '' : rtrim($scriptDirectory, '/'));
 
 
 //自動でファイルを読み込む

@@ -11,28 +11,28 @@ $palette: (
   "bauhaus-blue": #2F5D9F,
   "bauhaus-yellow": #DFB23C,
   "mcm-ochre": #C9A23F,
-  "login-bg-canvas": #F5F2EA,
-  "login-bg-card": #F8F6F0,
-  "login-bg-input": #F2EFE6,
-  "login-bg-shape-subtle": #E3DBCA,
-  "login-ink-secondary": #4A4945,
-  "login-border-hairline": #5A5852,
-  "login-bauhaus-red": #C8523B,
-  "login-bauhaus-red-hover": #B2442E,
-  "login-bauhaus-blue": #2F5D9F,
-  "login-mcm-sage": #8A9A86,
-  "login-mcm-terracotta": #D58663,
-  "login-mcm-ochre": #C9A23F,
-  "login-submit": #D2693B,
-  "login-submit-hover": #BF592D
+  "auth-bg-canvas": #F5F2EA,
+  "auth-bg-card": #F8F6F0,
+  "auth-bg-input": #F2EFE6,
+  "auth-bg-shape-subtle": #E3DBCA,
+  "auth-ink-secondary": #4A4945,
+  "auth-border-hairline": #5A5852,
+  "auth-bauhaus-red": #C8523B,
+  "auth-bauhaus-red-hover": #B2442E,
+  "auth-bauhaus-blue": #2F5D9F,
+  "auth-mcm-sage": #8A9A86,
+  "auth-mcm-terracotta": #D58663,
+  "auth-mcm-ochre": #C9A23F,
+  "auth-submit": #D2693B,
+  "auth-submit-hover": #BF592D
 );
 
 $layout: (
   "topbar-height": 68px,
   "sidebar-width": 72px,
   "rightpanel-width": 360px,
-  "login-topbar-height": 76px,
-  "login-sidebar-width": 74px
+  "auth-topbar-height": 76px,
+  "auth-sidebar-width": 74px
 );
 
 :root {

@@ -26,9 +26,8 @@ class UserLogic
       $stmt = connect()->prepare($sql);
       $result = $stmt->execute($arr);
       return $result;
-    } catch(\Exception $e) {
-      echo $e; // エラーを出力
-      error_log($e, 3, '../error.log'); //ログを出力
+    } catch(\PDOException $e) {
+      error_log('Unable to create user: ' . $e->getMessage());
       return $result;
     }
   }
