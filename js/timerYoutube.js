@@ -1,6 +1,7 @@
 'use strict';
 
-{
+(() => {
+  if (!document.getElementById('timer')) return;
    // alert sound
    function sound(type, sec) {
     const ctx = new AudioContext()
@@ -94,4 +95,4 @@
   mask.addEventListener('click',()=>{
     close.click();
   });
-}
+})();

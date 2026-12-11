@@ -1,7 +1,8 @@
 'use strict';
 
-{
+(() => {
   const app = document.getElementById('app');
+  if (!app || !document.getElementById('mainForm')) return;
   const token = app.dataset.token;
   const list = document.getElementById('taskList');
   const form = document.getElementById('mainForm');
@@ -131,9 +132,11 @@
       const title = card.querySelector('.task-title');
       title.replaceWith(input);
       input.focus();
+      let saving = false;
       const save = () => {
         const value = input.value.trim();
-        if (!value || !input.isConnected) return;
+        if (!value || !input.isConnected || saving) return;
+        saving = true;
         request('update', { id: card.dataset.id, title: value, urls: card.dataset.url }).then(() => {
           card.dataset.title = value;
           const newTitle = document.createElement('span');
@@ -153,6 +156,7 @@
           input.replaceWith(newTitle);
           editingId = null;
         }).catch(error => {
+          saving = false;
           alert(error.message);
           input.focus();
         });
@@ -231,4 +235,4 @@
     render();
   });
   render();
-}
+})();

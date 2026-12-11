@@ -100,7 +100,7 @@ class todo
     $stmt->bindValue('id', $id, \PDO::PARAM_INT);
     $stmt->execute();
 
-    return (boolean) !$todo->is_done;
+    return (bool) !$todo->is_done;
   }
 
   private function update()
