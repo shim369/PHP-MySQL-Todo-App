@@ -203,7 +203,8 @@
   document.querySelector('.videoForm').addEventListener('submit', event => {
     event.preventDefault();
     const input = event.currentTarget.elements.youtubeId;
-    request('addYoutube', { youtubeId: input.value.trim() }).then(() => {
+    request('addYoutube', { youtubeId: input.value.trim() }).then(result => {
+      document.dispatchEvent(new CustomEvent('youtube-added', { detail: result.youtubeId }));
       input.value = '';
     }).catch(error => alert(error.message));
   });

@@ -17,6 +17,7 @@
 #mask.hidden, #modal.hidden { display: none; }
 #modal { background: var(--bg-canvas); width: min(560px, 90vw); padding: 12px; position: absolute; top: 12%; left: 50%; transform: translateX(-50%); }
 #youtube_box iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+#youtube_box a { display: inline-block; color: var(--ink-primary); margin-top: 6px; font-size: .85rem; }
 #close { width: 100%; margin-top: 8px; border: 1px solid var(--border-bold); background: var(--ink-primary); color: var(--bg-canvas); padding: 7px; cursor: pointer; }
 .task-link { color: inherit; text-decoration: none; }
 .task-link:hover { text-decoration: underline; }

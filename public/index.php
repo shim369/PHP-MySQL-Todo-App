@@ -23,7 +23,14 @@ $todo = new Todo($pdo, $userId);
 $todo->processPost();
 $todos = $todo->getAll();
 $videos = $todo->getVideoAll();
-$videoList = json_decode($videos, true) ?: [];
+$videoList = json_decode($videos, true, 512, JSON_THROW_ON_ERROR);
+$usingDefaultVideos = !$videoList;
+if ($usingDefaultVideos) {
+  $videoList = file(__DIR__ . '/../app/youtubeId.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+  if ($videoList === false) {
+    throw new \RuntimeException('Unable to read the default YouTube video list.');
+  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -33,13 +40,33 @@ $videoList = json_decode($videos, true) ?: [];
   <title><?php echo \TODO_APP_TITLE; ?></title>
   <?php include(__DIR__ . '/../app/views/head.php') ?>
   <script>
+    let videos = <?php echo json_encode(array_values($videoList), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
+    let usingDefaultVideos = <?= $usingDefaultVideos ? 'true' : 'false' ?>;
+    videos = videos.filter(video => /^[A-Za-z0-9_-]{11}$/.test(video));
+    document.addEventListener('youtube-added', event => {
+      if (usingDefaultVideos) videos = [];
+      usingDefaultVideos = false;
+      videos.push(event.detail);
+    });
     function selectYoutube() {
-      const videos = <?php echo json_encode($videoList, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
-      if (!videos.length) return;
+      const box = document.getElementById('youtube_box');
+      box.replaceChildren();
+      if (!videos.length) {
+        box.textContent = 'No videos available. Add a YouTube video ID to watch.';
+        return;
+      }
       const video = videos[Math.floor(Math.random() * videos.length)];
-      if (!/^[A-Za-z0-9_-]{11}$/.test(video)) return;
-      document.getElementById('youtube_box').innerHTML =
-        `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(video)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      const player = document.createElement('iframe');
+      player.src = `https://www.youtube.com/embed/${encodeURIComponent(video)}`;
+      player.title = 'YouTube video';
+      player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      player.allowFullscreen = true;
+      const link = document.createElement('a');
+      link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(video)}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Open on YouTube';
+      box.append(player, link);
     }
   </script>
 </head>
@@ -130,7 +157,7 @@ $videoList = json_decode($videos, true) ?: [];
         <div class="panel-heading"><span>Weekly calendar</span><button type="button" class="cal-nav-btn" id="clearDateFilterBtn">All</button></div>
         <div class="calendar-header-row"><span class="calendar-month" id="calendarMonthLabel"></span><span class="calendar-month" id="selectedDateBadge">Today</span></div>
         <div class="calendar-grid" id="calendarGrid"></div>
-        <div class="tools-panel"><h2>Rest / YouTube</h2><form class="videoForm" autocomplete="off"><input type="text" name="youtubeId" placeholder="YouTube Video ID"><button type="submit">Add</button></form><button id="open" type="button">Open rest</button></div>
+        <div class="tools-panel"><h2>Rest / YouTube</h2><form class="videoForm" autocomplete="off"><input type="text" name="youtubeId" placeholder="YouTube Video ID" aria-label="YouTube Video ID" required pattern="[A-Za-z0-9_-]{11}" title="Enter an 11-character YouTube video ID"><button type="submit">Add</button></form><button id="open" type="button">Open rest</button></div>
       </section>
     </aside>
   </div>

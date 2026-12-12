@@ -89,10 +89,10 @@
   close.addEventListener('click', () => {
     modal.classList.add('hidden');
     mask.classList.add('hidden');
-    selectYoutube();
+    youtube_box.replaceChildren();
   }); 
 
-  mask.addEventListener('click', () => {
-    close.click();
+  mask.addEventListener('click', event => {
+    if (event.target === mask) close.click();
   });
 })();

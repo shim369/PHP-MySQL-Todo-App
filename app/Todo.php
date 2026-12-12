@@ -187,12 +187,9 @@ class Todo
     return $todos;
   }
 
-  private function addYoutube(): ?string
+  private function addYoutube(): string
   {
     $youtubeId = trim(filter_input(INPUT_POST, 'youtubeId') ?? '');
-    if($youtubeId === '') {
-      return null;
-    }
     if (!preg_match('/\A[A-Za-z0-9_-]{11}\z/', $youtubeId)) {
       http_response_code(400);
       exit;
