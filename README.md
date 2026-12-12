@@ -6,8 +6,6 @@ A Todo app written in plain PHP (no framework) with MySQL, user accounts and a P
 After logging in you can manage tasks on one page, run a 25-minute work timer, and play a random YouTube video as background music.
 
 ![Todo App dashboard](screenshots/todo-app-dashboard.png)
-![Todo App signup page](screenshots/todo-app-signup.png)
-![Todo App logout confirmation](screenshots/todo-app-logout.png)
 
 | | Stack |
 |---|---|

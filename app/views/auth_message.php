@@ -27,7 +27,7 @@
 
   <div class="workspace">
     <main class="auth-stage">
-      <div class="card-wrapper">
+      <div class="card-wrapper auth-message-wrapper">
         <div class="bg-shape-tl" aria-hidden="true"></div>
         <div class="bg-shape-tr" aria-hidden="true"></div>
         <div class="bg-shape-bl" aria-hidden="true"></div>

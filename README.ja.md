@@ -6,8 +6,6 @@
 ログインすると、1つの画面でタスクを管理しながら、25分の作業タイマーを動かし、ランダムな YouTube 動画を BGM として流せます。
 
 ![Todo App の画面](screenshots/todo-app-dashboard.png)
-![Todo App サインアップ画面](screenshots/todo-app-signup.png)
-![Todo App ログアウト画面](screenshots/todo-app-logout.png)
 
 | | 技術 |
 |---|---|
