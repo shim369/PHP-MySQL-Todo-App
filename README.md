@@ -29,8 +29,9 @@ The entry point uses Sass modules for design tokens, resets, shared authenticati
 
 - **Accounts**: sign up and log in, with each account restricted to its own todos. Passwords are hashed with `password_hash` and checked with `password_verify`
 - **Todos**: add (title and URL), toggle done, delete, and purge all completed tasks without reloading the page
-- **Pomodoro timer**: 25-minute countdown with start, stop and reset, and a beep when time is up
-- **YouTube**: a random video from a list is embedded on the page
+- **Pomodoro timer**: countdown (25 minutes by default) with start, stop and reset, an adjustable duration, and a beep when time is up
+- **Views and settings**: switch between all and in-progress tasks; adjust the timer and light/dark theme in settings, saved in the browser
+- **YouTube**: a random video is embedded from the bundled list until video IDs are added; after that, registered videos are used
 - **Security**: CSRF token stored in the session, output escaped with `htmlspecialchars`, class autoloading with namespaces
 
 ## Getting started

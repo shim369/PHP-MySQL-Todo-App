@@ -69,10 +69,13 @@
     if (!visible.length && !document.querySelector('.empty-state')) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.textContent = 'No tasks match the current grid filter.';
       list.appendChild(empty);
     } else if (visible.length) {
       list.querySelector('.empty-state')?.remove();
+    }
+    const empty = list.querySelector('.empty-state');
+    if (empty) {
+      empty.textContent = viewMode === 'active' ? 'No in-progress tasks match the current filters.' : 'No tasks match the current filters.';
     }
 
     const done = all.filter(card => taskData(card).completed).length;
@@ -190,12 +193,19 @@
     shapeFilter = pill.dataset.shapeFilter;
     render();
   }));
-  document.querySelectorAll('.nav-btn[data-view]').forEach(button => button.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn[data-view]').forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
-    viewMode = button.dataset.view;
+  const setView = mode => {
+    viewMode = mode;
+    search.value = '';
+    shapeFilter = 'all';
+    document.querySelectorAll('.nav-btn[data-view]').forEach(button => {
+      const selected = button.dataset.view === mode;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('.pill[data-shape-filter]').forEach(item => item.classList.toggle('active', item.dataset.shapeFilter === 'all'));
     render();
-  }));
+  };
+  document.querySelectorAll('.nav-btn[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
   document.querySelector('.purge').addEventListener('click', () => {
     if (!confirm('Delete all completed tasks?')) return;
     request('purge').then(() => { cards().filter(card => taskData(card).completed).forEach(card => card.remove()); render(); }).catch(error => alert(error.message));
@@ -208,13 +218,43 @@
       input.value = '';
     }).catch(error => alert(error.message));
   });
-  document.getElementById('resetViewBtn').addEventListener('click', () => {
-    search.value = '';
-    shapeFilter = 'all';
-    viewMode = 'all';
-    document.querySelectorAll('.nav-btn[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === 'all'));
-    document.querySelectorAll('.pill[data-shape-filter]').forEach(item => item.classList.toggle('active', item.dataset.shapeFilter === 'all'));
-    render();
+  const settingsDialog = document.getElementById('settingsDialog');
+  const settingsForm = document.getElementById('settingsForm');
+  const durationSelect = document.getElementById('timerDuration');
+  const themeSelect = document.getElementById('theme');
+  let settings = { duration: '25', theme: 'light' };
+  try {
+    const saved = JSON.parse(localStorage.getItem('todoSettings') || 'null');
+    if (saved && ['5', '15', '25', '45', '60'].includes(saved.duration) && ['light', 'dark'].includes(saved.theme)) {
+      settings = saved;
+    }
+  } catch (error) {
+    console.error('Unable to load settings:', error);
+  }
+  const applySettings = () => {
+    document.body.classList.toggle('dark-theme', settings.theme === 'dark');
+    document.dispatchEvent(new CustomEvent('timer-duration-change', { detail: Number(settings.duration) }));
+  };
+  applySettings();
+  document.getElementById('settingsBtn').addEventListener('click', () => {
+    durationSelect.value = settings.duration;
+    themeSelect.value = settings.theme;
+    settingsDialog.showModal();
+  });
+  document.getElementById('cancelSettings').addEventListener('click', () => settingsDialog.close());
+  settingsForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const next = { duration: durationSelect.value, theme: themeSelect.value };
+    try {
+      localStorage.setItem('todoSettings', JSON.stringify(next));
+    } catch (error) {
+      console.error('Unable to save settings:', error);
+      alert('Settings could not be saved in this browser.');
+      return;
+    }
+    settings = next;
+    applySettings();
+    settingsDialog.close();
   });
   search.addEventListener('input', render);
   titleInput.focus();
@@ -238,9 +278,7 @@
     calendar.appendChild(cell);
   }
   document.getElementById('clearDateFilterBtn').addEventListener('click', () => {
-    viewMode = 'all';
-    document.querySelectorAll('.nav-btn[data-view]').forEach(button => button.classList.toggle('active', button.dataset.view === 'all'));
-    render();
+    setView('all');
   });
   render();
 })();

@@ -2,7 +2,7 @@
 
 (() => {
   if (!document.getElementById('timer')) return;
-  const duration = 1500 * 1000;
+  let duration = 1500 * 1000;
   const timer = document.getElementById('timer');
   const reset = document.getElementById('reset');
   const start = document.getElementById('start');
@@ -67,6 +67,12 @@
     isRunning = false;
     timeToCountDown = duration;
     updateTimer(timeToCountDown);
+  });
+  document.addEventListener('timer-duration-change', event => {
+    const newDuration = event.detail * 60 * 1000;
+    if (newDuration === duration) return;
+    duration = newDuration;
+    reset.click();
   });
 
   // modal & YouTube
