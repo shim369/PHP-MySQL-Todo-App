@@ -46,16 +46,18 @@
 
 .composer-input {
   flex: 1 1 240px;
-  border: none;
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
   font-family: inherit;
   font-size: 0.98rem;
   color: var(--ink-primary);
-  background: transparent;
-  padding: 4px 6px;
+  background: var(--bg-canvas);
+  padding: 5px 8px;
 }
 
-.composer-input:focus {
-  outline: none;
+.composer-input:focus-visible {
+  outline: 2px solid var(--border-bold);
+  outline-offset: 2px;
 }
 
 .composer-controls {
