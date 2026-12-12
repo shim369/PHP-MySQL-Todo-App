@@ -17,7 +17,9 @@ if(!$password = filter_input(INPUT_POST, 'password')){
 //ログインする処理
 if(count($errs) > 0) {
   //エラーがあった場合は戻す
-  $_SESSION = $errs;
+  foreach ($errs as $key => $message) {
+    $_SESSION[$key] = $message;
+  }
   header('Location: login_form.php');
   return;
 }

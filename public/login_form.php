@@ -10,8 +10,7 @@ if($result) {
 }
 $err = $_SESSION;
 
-$_SESSION = array();
-session_destroy();
+unset($_SESSION['msg'], $_SESSION['email'], $_SESSION['password']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
